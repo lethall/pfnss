@@ -21,9 +21,9 @@ with sqlite3.connect(db_name) as db:
     where mark <> '' and files.id = file_id order by mark''').fetchall()
 
 for fn, mark in marked:
-    if mark == "save":
+    if mark == "s":
         subdir = "Save"
-    elif mark == "delete":
+    elif mark == "d":
         subdir = "Delete"
     else:
         subdir = "Edit"
@@ -32,4 +32,13 @@ for fn, mark in marked:
     print(f"{fn} is marked {mark}")
     dir = f"{destdir}/{subdir}"
     os.makedirs(dir, exist_ok=True)
-    copy(fn, dir)
+    try:
+        copy(fn, dir)
+        if mark == "d":
+            try:
+                os.remove(fn)
+            except:
+                print(f"{fn} has already been deleted.")
+    except:
+        print(f"Could not copy {fn}")
+

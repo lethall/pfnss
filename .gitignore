@@ -18,3 +18,4 @@ Pictures/
 __pycache__/
 build/
 *.spec
+.configs/
